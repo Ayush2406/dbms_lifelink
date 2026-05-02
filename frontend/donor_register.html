@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as Donor | LifeLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <i class="fas fa-heartbeat"></i>
+            Life<span>Link</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/patient_search.html" class="nav-link">Search Donors</a>
+            <a href="/donor_register.html" class="nav-link active">Register</a>
+            <a href="/centers.html" class="nav-link">Centers</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 800px; padding-top: 5rem;">
+        <div class="page-header">
+            <h1>Join the Network</h1>
+            <p>Register as a blood or bone marrow donor and help save lives.</p>
+        </div>
+
+        <div class="glass-card">
+            <div id="donorAlert" class="alert"></div>
+
+            <form id="donorForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact">Contact Number</label>
+                        <input type="tel" id="contact" class="form-control" required placeholder="+1 (555) 000-0000">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="resource_type">Donation Type</label>
+                        <select id="resource_type" class="form-control" required>
+                            <option value="Blood">Blood</option>
+                            <option value="Bone Marrow">Bone Marrow</option>
+                            <option value="Both">Both</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="blood_group">Blood Group</label>
+                        <select id="blood_group" class="form-control" required>
+                            <option value="">Select Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="city">City/Location</label>
+                    <input type="text" id="city" class="form-control" required
+                        placeholder="e.g. New York, London, Mumbai">
+                </div>
+
+                <button type="submit" id="submitDonor" class="btn btn-primary"
+                    style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem;">
+                    Register Now <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Matches | LifeLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <i class="fas fa-heartbeat"></i>
+            Life<span>Link</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/patient_search.html" class="nav-link active">Search Donors</a>
+            <a href="/donor_register.html" class="nav-link">Register</a>
+            <a href="/centers.html" class="nav-link">Centers</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Find a Match</h1>
+            <p>Search our network of verified donors for blood or bone marrow matches.</p>
+        </div>
+
+        <div class="glass-card" style="margin-bottom: 2rem;">
+            <form id="searchForm"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="search_resource">Resource Needed</label>
+                    <select id="search_resource" class="form-control" required>
+                        <option value="Blood">Blood</option>
+                        <option value="Bone Marrow">Bone Marrow</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="search_group">Blood Group / HLA</label>
+                    <select id="search_group" class="form-control" required>
+                        <option value="">Select Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="search_city">City</label>
+                    <input type="text" id="search_city" class="form-control" placeholder="Optional">
+                </div>
+
+                <button type="submit" id="searchBtn" class="btn btn-primary" style="height: 52px;">
+                    Search Matches <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Results will be injected here via app.js -->
+        <div id="searchResults" class="results-grid">
+            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-muted);">
+                <i class="fas fa-search-location" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <p>Enter patient criteria above to search for available donors.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
