@@ -1,72 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeLink | Emergency Donor Locator</title>
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLink — Donor & Resource Locator</title>
+  <meta name="description" content="Find blood and bone marrow donors near you in seconds.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
-    <nav class="navbar">
-        <a href="/" class="brand">
-            <i class="fas fa-heartbeat"></i>
-            Life<span>Link</span>
+  <nav class="navbar">
+    <a href="/" class="brand"><i class="fas fa-heartbeat"></i> Life<span>Link</span></a>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">Home</a>
+      <a href="/patient_search.html" class="nav-link">Find Donor</a>
+      <a href="/donor_register.html" class="nav-link">Register Donor</a>
+      <a href="/centers.html" class="nav-link">Inventory</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Save a Life.<br><span>Find a Donor.</span></h1>
+      <p>LifeLink connects patients with verified blood, plasma, platelet, and bone marrow donors instantly.</p>
+      <div class="hero-btns">
+        <a href="/patient_search.html" class="btn btn-primary">
+          <i class="fas fa-search"></i> Find a Match
         </a>
-        <div class="nav-links">
-            <a href="/" class="nav-link active">Home</a>
-            <a href="/patient_search.html" class="nav-link">Search Donors</a>
-            <a href="/donor_register.html" class="nav-link">Register</a>
-            <a href="/centers.html" class="nav-link">Centers</a>
-        </div>
-    </nav>
-
-    <div class="container">
-        <section class="hero">
-            <div class="hero-content">
-                <h1 class="hero-title">Every Drop Counts.<br>Every Match Saves.</h1>
-                <p class="hero-subtitle">
-                    The fastest emergency blood and bone marrow donor locator network.
-                    We connect critical patients with life-saving donors in real-time.
-                </p>
-                <div class="hero-actions">
-                    <a href="/patient_search.html" class="btn btn-primary">
-                        Find a Donor <i class="fas fa-search"></i>
-                    </a>
-                    <a href="/donor_register.html" class="btn btn-secondary">
-                        Become a Donor <i class="fas fa-user-plus"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section style="margin-top: -5rem;">
-            <div class="stats-grid">
-                <div class="glass-card" style="text-align: center;">
-                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
-                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">12,450+</h2>
-                    <p class="text-muted">Registered Donors</p>
-                </div>
-                <div class="glass-card" style="text-align: center;">
-                    <i class="fas fa-hand-holding-medical"
-                        style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
-                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">8,920</h2>
-                    <p class="text-muted">Lives Saved</p>
-                </div>
-                <div class="glass-card" style="text-align: center;">
-                    <i class="fas fa-hospital"
-                        style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
-                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">340+</h2>
-                    <p class="text-muted">Partner Centers</p>
-                </div>
-            </div>
-        </section>
+        <a href="/donor_register.html" class="btn btn-secondary">
+          <i class="fas fa-user-plus"></i> Become a Donor
+        </a>
+      </div>
     </div>
 
-    <script src="/static/app.js"></script>
-</body>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Registered Donors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Resource Types</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Partner Centers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">System Uptime</div>
+      </div>
+    </div>
 
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem">
+      <div class="glass-card">
+        <i class="fas fa-tint" style="color:var(--primary);font-size:1.8rem;margin-bottom:.8rem"></i>
+        <h3>Blood</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-top:.4rem">Strict blood-group matching ensures safe transfusions.</p>
+      </div>
+      <div class="glass-card">
+        <i class="fas fa-microscope" style="color:var(--primary);font-size:1.8rem;margin-bottom:.8rem"></i>
+        <h3>Bone Marrow</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-top:.4rem">HLA-type matched donors for life-saving transplants.</p>
+      </div>
+      <div class="glass-card">
+        <i class="fas fa-vial" style="color:var(--primary);font-size:1.8rem;margin-bottom:.8rem"></i>
+        <h3>Plasma / Platelets</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-top:.4rem">Flexible matching for plasma and platelet donations.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
 </html>

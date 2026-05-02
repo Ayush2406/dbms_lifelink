@@ -1,20 +1,22 @@
 import mysql.connector
 from mysql.connector import Error
 
+DB_CONFIG = {
+    "host": "localhost",
+    "database": "lifelink",
+    "user": "ayush",
+    "password": "Ayush@123",
+}
+
 def get_connection():
     """
-    Establish and return a connection to the MySQL database.
+    Establish and return a MySQL connection.
+    All SQL queries are executed via this connection — no ORM used.
     """
     try:
-        connection = mysql.connector.connect(
-            host='localhost',
-            database='lifelink',
-            user='ayush',
-            password='Ayush@123'
-        )
-        if connection.is_connected():
-            return connection
+        conn = mysql.connector.connect(**DB_CONFIG)
+        if conn.is_connected():
+            return conn
     except Error as e:
-        print(f"Error while connecting to MySQL: {e}")
-        return None
+        print(f"[DB ERROR] {e}")
     return None

@@ -1,54 +1,53 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List
 from database import get_connection
-from queries.donor_queries import create_donor, search_donors
+from queries.donor_queries import get_all_donors, get_donor_by_id, insert_donor
 
-router = APIRouter(
-    prefix="/donors",
-    tags=["donors"],
-    responses={404: {"description": "Not found"}},
-)
+router = APIRouter(tags=["Donors"])
+
 
 class DonorCreate(BaseModel):
     name: str
     blood_group: str
+    hla_type: Optional[str] = None
     city: str
     contact: str
-    resource_type: str
+    resource_types: List[str]   # e.g. ["blood", "bone_marrow"]
 
-@router.post("/")
-def register_donor(donor: DonorCreate):
+
+@router.get("/donors")
+def list_donors():
+    """GET /donors — return all donors with their resource types."""
     conn = get_connection()
     if not conn:
-        raise HTTPException(status_code=500, detail="Database connection failed")
-    
+        raise HTTPException(503, "Database connection failed")
     try:
-        # Note: We store resource_type if needed, but the current schema 
-        # stores phone in the `phone` column.
-        donor_id = create_donor(
-            conn=conn,
-            name=donor.name,
-            blood_group=donor.blood_group,
-            city=donor.city,
-            phone=donor.contact
-        )
-        return {"message": "Donor successfully registered", "donor_id": donor_id}
+        return get_all_donors(conn)
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(400, str(e))
     finally:
         conn.close()
 
-@router.get("/search/blood")
-def search_blood_donors(blood_group: str, city: Optional[str] = None):
+
+@router.post("/donor")
+def register_donor(body: DonorCreate):
+    """POST /donor — register a new donor."""
     conn = get_connection()
     if not conn:
-        raise HTTPException(status_code=500, detail="Database connection failed")
-    
+        raise HTTPException(503, "Database connection failed")
     try:
-        results = search_donors(conn, blood_group=blood_group, city=city)
-        return results
+        donor_id = insert_donor(
+            conn,
+            name=body.name,
+            blood_group=body.blood_group,
+            hla_type=body.hla_type or "",
+            city=body.city,
+            phone=body.contact,
+            resource_types=body.resource_types,
+        )
+        return {"message": "Donor registered successfully", "donor_id": donor_id}
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(400, str(e))
     finally:
         conn.close()

@@ -1,81 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Matches | LifeLink</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Donor | LifeLink</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
-    <nav class="navbar">
-        <a href="/" class="brand">
-            <i class="fas fa-heartbeat"></i>
-            Life<span>Link</span>
-        </a>
-        <div class="nav-links">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/patient_search.html" class="nav-link active">Search Donors</a>
-            <a href="/donor_register.html" class="nav-link">Register</a>
-            <a href="/centers.html" class="nav-link">Centers</a>
-        </div>
-    </nav>
+  <nav class="navbar">
+    <a href="/" class="brand"><i class="fas fa-heartbeat"></i> Life<span>Link</span></a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/patient_search.html" class="nav-link active">Find Donor</a>
+      <a href="/donor_register.html" class="nav-link">Register Donor</a>
+      <a href="/centers.html" class="nav-link">Inventory</a>
+    </div>
+  </nav>
 
-    <div class="container">
-        <div class="page-header">
-            <h1>Find a Match</h1>
-            <p>Search our network of verified donors for blood or bone marrow matches.</p>
-        </div>
-
-        <div class="glass-card" style="margin-bottom: 2rem;">
-            <form id="searchForm"
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label" for="search_resource">Resource Needed</label>
-                    <select id="search_resource" class="form-control" required>
-                        <option value="Blood">Blood</option>
-                        <option value="Bone Marrow">Bone Marrow</option>
-                    </select>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label" for="search_group">Blood Group / HLA</label>
-                    <select id="search_group" class="form-control" required>
-                        <option value="">Select Group</option>
-                        <option value="A+">A+</option>
-                        <option value="A-">A-</option>
-                        <option value="B+">B+</option>
-                        <option value="B-">B-</option>
-                        <option value="AB+">AB+</option>
-                        <option value="AB-">AB-</option>
-                        <option value="O+">O+</option>
-                        <option value="O-">O-</option>
-                    </select>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 0;">
-                    <label class="form-label" for="search_city">City</label>
-                    <input type="text" id="search_city" class="form-control" placeholder="Optional">
-                </div>
-
-                <button type="submit" id="searchBtn" class="btn btn-primary" style="height: 52px;">
-                    Search Matches <i class="fas fa-search"></i>
-                </button>
-            </form>
-        </div>
-
-        <!-- Results will be injected here via app.js -->
-        <div id="searchResults" class="results-grid">
-            <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; color: var(--text-muted);">
-                <i class="fas fa-search-location" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
-                <p>Enter patient criteria above to search for available donors.</p>
-            </div>
-        </div>
+  <div class="container">
+    <div class="page-header">
+      <h1>Patient <span style="color:var(--primary)">Matching</span></h1>
+      <p>Register the patient and instantly search for available, matching donors in their city.</p>
     </div>
 
-    <script src="/static/app.js"></script>
-</body>
+    <div class="glass-card" style="margin-bottom:1.5rem">
+      <form id="searchForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;align-items:end">
 
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Patient Name *</label>
+          <input id="p_name" type="text" class="form-control" required placeholder="Full name">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Phone *</label>
+          <input id="p_phone" type="tel" class="form-control" required placeholder="Phone number">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="search_resource">Resource Needed *</label>
+          <select id="search_resource" class="form-control" required>
+            <option value="blood">Blood</option>
+            <option value="platelets">Platelets</option>
+            <option value="plasma">Plasma</option>
+            <option value="bone_marrow">Bone Marrow</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="search_group">Blood Group</label>
+          <select id="search_group" class="form-control">
+            <option value="">Any / Plasma</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">HLA Type <small style="color:var(--text-muted)">(marrow)</small></label>
+          <input id="search_hla" type="text" class="form-control" placeholder="e.g. HLA1">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="search_city">City *</label>
+          <input id="search_city" type="text" class="form-control" required placeholder="Delhi, Mumbai…">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Urgency (1–10)</label>
+          <input id="p_urgency" type="number" class="form-control" min="1" max="10" value="5" required>
+        </div>
+
+        <button type="submit" id="searchBtn" class="btn btn-primary" style="height:48px;grid-column:1/-1">
+          Register Patient & Search <i class="fas fa-search"></i>
+        </button>
+      </form>
+    </div>
+
+    <div id="searchResults" class="results-grid">
+      <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--text-muted)">
+        <i class="fas fa-search-location" style="font-size:3rem;display:block;margin-bottom:1rem;opacity:.4"></i>
+        Fill in the form above and click search.
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Centers | LifeLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <i class="fas fa-heartbeat"></i>
+            Life<span>Link</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/patient_search.html" class="nav-link">Search Donors</a>
+            <a href="/donor_register.html" class="nav-link">Register</a>
+            <a href="/inventory.html" class="nav-link active">Centers</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Partnered Donation Centers</h1>
+            <p>Find an authorized clinic near you to donate safely.</p>
+        </div>
+
+        <div class="results-grid">
+            <!-- Center 1 -->
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary);">City General Hospital</h3>
+                    <span class="badge badge-red"><i class="fas fa-star"></i> Verified</span>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 0.5rem;">
+                    <i class="fas fa-map-marker-alt" style="width: 20px;"></i> 124 Health Ave, Downtown
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    <i class="fas fa-phone" style="width: 20px;"></i> (555) 123-4567
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <span class="badge" style="background: rgba(255,255,255,0.1);">Blood</span>
+                    <span class="badge" style="background: rgba(255,255,255,0.1);">Bone Marrow</span>
+                </div>
+            </div>
+
+            <!-- Center 2 -->
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary);">LifeBlood Clinic</h3>
+                    <span class="badge badge-red"><i class="fas fa-star"></i> Verified</span>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 0.5rem;">
+                    <i class="fas fa-map-marker-alt" style="width: 20px;"></i> 89 West Boulevard
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    <i class="fas fa-phone" style="width: 20px;"></i> (555) 987-6543
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <span class="badge" style="background: rgba(255,255,255,0.1);">Blood</span>
+                </div>
+            </div>
+
+            <!-- Center 3 -->
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary);">Marrow Hope Center</h3>
+                    <span class="badge badge-red"><i class="fas fa-star"></i> Verified</span>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 0.5rem;">
+                    <i class="fas fa-map-marker-alt" style="width: 20px;"></i> 450 Medical Parkway
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    <i class="fas fa-phone" style="width: 20px;"></i> (555) 555-0192
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <span class="badge" style="background: rgba(255,255,255,0.1);">Bone Marrow</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
